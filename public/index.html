@@ -1,3 +1,4 @@
+<!--C:\xampp\htdocs\DoCard\public\index.html-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,12 +12,12 @@
     <meta name="robots" content="index,follow"/>
     <meta name="theme-color" content="#007bff"/>
 
-    <!-- Canonical (use your Pages URL if deployed) -->
-    <!-- If you've enabled GitHub Pages: -->
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Canonical -->
     <link rel="canonical" href="http://localhost:19006/"/>
-    <!-- If running locally only, you can temporarily switch to:
-    <link rel="canonical" href="http://localhost:19006/"/>
-    -->
 
     <!-- Open Graph -->
     <meta property="og:type" content="website"/>
@@ -31,35 +32,16 @@
     <meta name="twitter:description" content="Create decks, add images, flip cards, track scores, and review wrong answers."/>
     <meta name="twitter:image" content="http://localhost:19006/og-image.png"/>
 
-    <!-- Icons (optional if you have them) -->
-    <!-- <link rel="icon" href="/favicon.ico" /> -->
-    <!-- <link rel="apple-touch-icon" href="/apple-touch-icon.png" /> -->
-
-    <!-- Structured data -->
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            "name": "DoCard",
-            "applicationCategory": "EducationalApplication",
-            "operatingSystem": "Web, iOS, Android",
-            "description": "Create and study image-enabled flashcards with score tracking.",
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-            "url": "http://localhost:19006/"
-        }
-    </script>
-
-    <!-- react-native-web reset (keep this so scrolling/height works) -->
+    <!-- RNW reset (keep this) -->
     <style id="expo-reset">
         html, body { height: 100%; }
         body { overflow: hidden; }
         #root { display: flex; height: 100%; flex: 1; }
     </style>
 </head>
-
 <body>
 <noscript>You need to enable JavaScript to run this app.</noscript>
 <div id="root"></div>
-<!-- DO NOT add your own script tag here. Expo injects it for you in dev. -->
+<!-- Expo injects the script in dev; don’t add your own -->
 </body>
 </html>

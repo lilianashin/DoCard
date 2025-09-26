@@ -1,43 +1,25 @@
 {
   "expo": {
     "name": "DoCard",
-    "slug": "docard",
-    "description": "Create and study image-enabled flashcards.",
+    "slug": "DoCard",
+    "scheme": "docard",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "plugins": [
-      [
-        "expo-image-picker",
-        {
-          "photosPermission": "We need access to your photos to attach images to cards.",
-          "cameraPermission": "We need access to your camera to take photos for cards."
-        }
-      ]
-    ],
-    "ios": {
-      "supportsTablet": true,
-      "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "We need access to your photos to attach images to cards.",
-        "NSCameraUsageDescription": "We need access to your camera to take photos for cards."
-      }
-    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": { "supportsTablet": true },
     "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      },
-      "edgeToEdgeEnabled": true
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#ffffff" }
     },
     "web": {
-      "favicon": "./assets/icon.png"
+      "bundler": "metro",
+      "favicon": "./public/favicon.png",
+      "indexHtmlPath": "./public/index.html"
     }
   }
 }

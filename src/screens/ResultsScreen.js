@@ -1,47 +1,49 @@
-import React from 'react';
-import { View, Text, Pressable } from 'react-native';
-import { useDecks } from '../state/DecksContext';
+import React, { useEffect } from 'react';
+import { View, Text, Pressable, Platform } from 'react-native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import setHead from '../web/seo';
 
-export default function ResultsScreen({ route, navigation }) {
-    const { deckId, title, total, correct, wrongIds = [] } = route.params || {};
-    const { setDeckScore } = useDecks();
-
+export default function ResultsScreen() {
+    const navigation = useNavigation();
+    const route = useRoute();
+    const { deckId, title, total = 0, correct = 0, wrongIds = [] } = route.params || {};
     const pct = total ? Math.round((correct / total) * 100) : 0;
 
-    // ensure we store it once when the screen shows
-    React.useEffect(() => {
-        if (deckId && typeof correct === 'number' && typeof total === 'number') {
-            setDeckScore(deckId, { correct, total });
+    useEffect(() => {
+        navigation.setOptions({ title: 'Results' });
+        if (Platform.OS === 'web') {
+            setHead({ title: `DoCard – Results${title ? `: ${title}` : ''}`, description: `Score ${pct}% (${correct}/${total}).` });
         }
-    }, [deckId, correct, total, setDeckScore]);
+    }, [navigation, pct, correct, total, title]);
 
     return (
-        <View style={{ flex:1, padding:16, backgroundColor:'#fff', gap:16, alignItems:'center', justifyContent:'center' }}>
-            <Text style={{ fontSize:22, fontWeight:'800' }}>Session complete</Text>
-            <Text style={{ fontSize:18 }}>{title}</Text>
-            <Text style={{ fontSize:28, marginTop:8 }}>{correct} / {total}  ({pct}%)</Text>
-
-            <View style={{ flexDirection:'row', gap:12, marginTop:16 }}>
-                <Pressable
-                    onPress={() => navigation.replace('Study', { deckId, title, mode: 'all' })}
-                    style={{ backgroundColor:'#6c5ce7', padding:12, borderRadius:8 }}
-                >
-                    <Text style={{ color:'#fff', fontWeight:'700' }}>Study all again</Text>
-                </Pressable>
-
-                <Pressable
-                    onPress={() => navigation.replace('Study', { deckId, title, mode: 'wrong', wrongIds })}
-                    style={{ backgroundColor:'#ff9800', padding:12, borderRadius:8 }}
-                >
-                    <Text style={{ color:'#fff', fontWeight:'700' }}>Review wrong only</Text>
-                </Pressable>
-            </View>
+        <View style={{ flex: 1, padding: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff' }}>
+            <Text style={{ fontSize: 28, fontWeight: '900', marginBottom: 6 }}>{correct} / {total}</Text>
+            <Text style={{ fontSize: 22, color: pct >= 75 ? '#2e7d32' : '#e53935', marginBottom: 20 }}>{pct}%</Text>
 
             <Pressable
-                onPress={() => navigation.navigate('Deck', { deckId, title })}
-                style={{ marginTop:16 }}
+                onPress={() => navigation.replace('Study', { deckId, title })}
+                style={{ backgroundColor: '#1976d2', padding: 12, borderRadius: 10, minWidth: 220, alignItems: 'center', marginBottom: 10 }}
             >
-                <Text style={{ color:'#6c5ce7', fontWeight:'700' }}>Back to deck</Text>
+                <Text style={{ color: '#fff', fontWeight: '700' }}>Study all again</Text>
+            </Pressable>
+
+            <Pressable
+                onPress={() => navigation.replace('Study', { deckId, title, mode: 'wrong', wrongIds })}
+                style={{ backgroundColor: '#455a64', padding: 12, borderRadius: 10, minWidth: 220, alignItems: 'center', marginBottom: 20 }}
+            >
+                <Text style={{ color: '#fff', fontWeight: '700' }}>Review incorrect ({wrongIds?.length || 0})</Text>
+            </Pressable>
+
+            <Pressable
+                onPress={() => navigation.popToTop()}
+                style={{ backgroundColor: '#6c5ce7', padding: 12, borderRadius: 10, minWidth: 220, alignItems: 'center', marginBottom: 14 }}
+            >
+                <Text style={{ color: '#fff', fontWeight: '700' }}>Back to Home</Text>
+            </Pressable>
+
+            <Pressable onPress={() => navigation.navigate('Deck', { deckId, title })}>
+                <Text style={{ color: '#1976d2', fontWeight: '700' }}>Back to deck</Text>
             </Pressable>
         </View>
     );
